@@ -37,7 +37,8 @@
             android:layout_width="225dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="" />
+            android:text=""
+            android:textColor="@color/black"/>
 
         <Button
             android:id="@+id/button2"
@@ -54,7 +55,7 @@
         android:layout_height="wrap_content"
         android:ems="10"
         android:inputType="number"
-        android:text="Który obraz wyświetlić?"/>
+        android:hint="Który obraz wyświetlić?"/>
 
     <TextView
         android:id="@+id/textView4"

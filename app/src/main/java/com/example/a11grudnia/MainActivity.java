@@ -1,6 +1,8 @@
 package com.example.a11grudnia;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
@@ -49,8 +51,6 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        String numerTekstowo = editText.getText().toString();
-                        int numer = Integer.parseInt(numerTekstowo);
                         String zaznaczenie;
                         if (switch1.isChecked()){
                             zaznaczenie = "Zaznaczony";
@@ -59,9 +59,6 @@ public class MainActivity extends AppCompatActivity {
                             zaznaczenie = "Niezaznaczony";
                         }
                         int pozycje = seekBar.getProgress();
-                        textView.setText(
-                                numerTekstowo+""+zaznaczenie
-                        );
                         ktoreZdjecie++;
                         if (ktoreZdjecie >= imageVievsArray.size()){
                             ktoreZdjecie = 0;
@@ -94,6 +91,24 @@ public class MainActivity extends AppCompatActivity {
                             ktoreZdjecie = imageVievsArray.size() - 1;
                         }
                         pokazKotki(ktoreZdjecie);
+                    }
+                }
+        );
+        seekBar.setOnSeekBarChangeListener(
+                new SeekBar.OnSeekBarChangeListener() {
+                    @Override
+                    public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
+                        textView.setText(i+"");
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar seekBar) {
+
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar seekBar) {
+
                     }
                 }
         );
